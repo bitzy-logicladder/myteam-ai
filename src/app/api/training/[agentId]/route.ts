@@ -44,7 +44,7 @@ export async function GET(
     const userId = userData.id
     console.log("➡ userId from database:", userId)
 
-    // 3. FIXED: Verify agent belongs to user - SIMPLIFIED QUERY
+    // 3. Verify agent belongs to user - SIMPLIFIED QUERY
     const { data: agent, error: agentError } = await supabaseAdmin
       .from("agents")
       .select(`
@@ -114,7 +114,9 @@ export async function GET(
           agent_id: agentId,
           user_id: userId,
           current_step: 0,
-          answers: {}
+          answers: {},
+          completed_basic: false,
+          completed_advanced: false
         })
         .select()
         .single()
@@ -218,7 +220,9 @@ export async function POST(
     const updateData: any = {
       updated_at: new Date().toISOString()
     }
-
+    if (!sessionId) {
+  return NextResponse.json({ error: "Missing sessionId" }, { status: 400 });
+}
     if (answers !== undefined) updateData.answers = answers
     if (current_step !== undefined) updateData.current_step = current_step
     if (completed_basic !== undefined) updateData.completed_basic = completed_basic

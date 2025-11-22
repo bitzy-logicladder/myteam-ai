@@ -294,3 +294,11 @@ CREATE POLICY "messages_insert" ON messages
   FOR INSERT
   TO authenticated
   WITH CHECK (auth.uid() = user_id OR EXISTS(SELECT 1 FROM agents a WHERE a.id = messages.agent_id AND a.user_id = auth.uid()));
+
+
+
+ALTER TABLE public.agents
+ADD COLUMN profile_prompt text;
+
+ALTER TABLE public.agents
+ADD COLUMN profile_summary text;

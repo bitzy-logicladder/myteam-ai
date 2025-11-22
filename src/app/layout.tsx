@@ -25,14 +25,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <SessionProvider>
-          <div style={{ 
-            minHeight: '100vh',
-            backgroundColor: '#f3f4f6',
-            fontFamily: 'system-ui, sans-serif'
-          }}>
-            {/* Your existing header and layout */}
+          <div className="min-h-screen bg-gray-50">
             {children}
           </div>
         </SessionProvider>

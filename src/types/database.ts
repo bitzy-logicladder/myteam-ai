@@ -62,6 +62,8 @@ export type Agent = {
   created_at: string;
   template?: AgentTemplate; // optional join
   team?: Team;
+  profile_prompt: string | null;
+  profile_summary: string | null;
 };
 
 export type TrainingQuestion = {

@@ -89,7 +89,7 @@ export default function HirePage() {
         return alert("Failed to hire agent: " + data.error)
       }
 
-      router.push(`/training/${data.agent.id}`)
+      router.push(`/dashboard/training/${data.agent.id}`)
     } catch (error) {
       console.error("Hire request error:", error)
     }
